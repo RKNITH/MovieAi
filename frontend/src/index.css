@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gold: #f5c842;
+  --red: #e63946;
+  --dark: #0a0a0f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f0f1a; }
+::-webkit-scrollbar-thumb { background: #2d2d3f; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #f5c842; }
+
+/* Custom selection */
+::selection { background: rgba(245, 200, 66, 0.25); color: #f5c842; }
+
+/* Film grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Glow utilities */
+.glow-gold { box-shadow: 0 0 30px rgba(245, 200, 66, 0.15), 0 0 60px rgba(245, 200, 66, 0.05); }
+.glow-red  { box-shadow: 0 0 30px rgba(230, 57, 70, 0.2), 0 0 60px rgba(230, 57, 70, 0.05); }
+.text-glow { text-shadow: 0 0 40px rgba(245, 200, 66, 0.4); }
+
+/* Input focus ring */
+.search-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(245, 200, 66, 0.4), 0 0 40px rgba(245, 200, 66, 0.1);
+}
+
+/* Card shine */
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.03), transparent);
+  transform: skewX(-15deg);
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #1e1e2e 25%, #252535 50%, #1e1e2e 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 4px;
+}
+
+@keyframes filmRoll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+.film-strip { animation: filmRoll 12s linear infinite; }
+
+/* Hindi text style */
+.hindi-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
